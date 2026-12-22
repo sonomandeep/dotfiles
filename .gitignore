@@ -22,9 +22,7 @@
 !/lib/helix/typescript/messages.mjs
 !/lib/helix/typescript/ts-lsp.mjs
 !/lib/helix/typescript/web-format.mjs
-!/scripts/check-public.sh
 !/scripts/helix.sh
 !/scripts/homebrew.sh
 !/scripts/shell.sh
 !/scripts/vite-plus.sh
-!/tests/install.sh
