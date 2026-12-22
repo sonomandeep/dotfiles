@@ -25,6 +25,7 @@
 !/scripts/helix.sh
 !/scripts/homebrew.sh
 !/scripts/links.sh
+!/scripts/log.sh
 !/scripts/shell.sh
 !/scripts/verify.sh
 !/scripts/vite-plus.sh

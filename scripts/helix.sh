@@ -19,9 +19,12 @@ debugger_ok() {
 setup_debugger() {
     local archive="$WORK_DIR/dap.tar.gz"
     local release="https://github.com/microsoft/vscode-js-debug/releases/download/v$JS_DEBUG_VERSION"
-    debugger_ok "$DEBUGGER_DIR" && return 0
+    if debugger_ok "$DEBUGGER_DIR"; then
+        log_status OK "Microsoft js-debug $JS_DEBUG_VERSION"
+        return 0
+    fi
 
-    echo "Downloading Microsoft js-debug $JS_DEBUG_VERSION"
+    log_status Download "Microsoft js-debug $JS_DEBUG_VERSION"
     curl -fsSL --proto '=https' --retry 2 "$release/js-debug-dap-v$JS_DEBUG_VERSION.tar.gz" -o "$archive"
     sha_matches "$archive" "$JS_DEBUG_ARCHIVE" || die "Debugger archive checksum mismatch."
     tar -xzf "$archive" -C "$WORK_DIR"
@@ -31,6 +34,7 @@ setup_debugger() {
     mkdir -p "$(dirname "$DEBUGGER_DIR")"
     backup_existing "$DEBUGGER_DIR"
     mv "$WORK_DIR/js-debug" "$DEBUGGER_DIR"
+    log_status Installed "Verified Microsoft js-debug $JS_DEBUG_VERSION"
 }
 
 # Point Helix directly at the checkout. Escape quotes and backslashes for TOML.
@@ -47,8 +51,10 @@ setup_languages() {
     local rendered="$WORK_DIR/languages.toml"
     render_languages > "$rendered"
     if [[ -f "$target" && ! -L "$target" ]] && cmp -s "$target" "$rendered"; then
+        log_status OK "$target"
         return 0
     fi
     backup_existing "$target"
     mv "$rendered" "$target"
+    log_status Updated "$target"
 }

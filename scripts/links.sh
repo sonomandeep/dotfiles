@@ -32,32 +32,37 @@ backup_existing() {
     fi
     mkdir -p "$(dirname "$backup")"
     mv "$target" "$backup"
-    echo "Backed up $target"
+    log_status "Backed up" "$target"
 }
 
 config_links() {
-    local mode=$1 file source target
+    local mode=$1 file source target unchanged=0
     for file in "${CONFIG_FILES[@]}"; do
         source="$ROOT/$file"
         target="$HOME/.$file"
         if [[ -L "$target" && $(readlink "$target") == "$source" ]]; then
+            unchanged=$((unchanged + 1))
             continue
         fi
 
         case "$mode" in
             preview)
                 if path_exists "$target"; then
-                    echo "Back up and link $target"
-                else
-                    echo "Link $target"
+                    log_status "Back up" "$target"
                 fi
+                log_status Link "$target"
                 ;;
             install)
                 mkdir -p "$(dirname "$target")"
                 backup_existing "$target"
                 ln -s "$source" "$target"
                 ;;
-            check) problem "Link $target" ;;
+            check) problem "Missing or incorrect link ~/.$file" ;;
         esac
     done
+    if [[ "$mode" == install ]]; then
+        log_status OK "Configuration links ($((${#CONFIG_FILES[@]} - unchanged)) created, $unchanged unchanged)"
+    elif [[ "$mode" == preview && $unchanged -gt 0 ]]; then
+        log_status OK "$unchanged of ${#CONFIG_FILES[@]} configuration links already in place"
+    fi
 }
