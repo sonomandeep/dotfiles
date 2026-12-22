@@ -24,5 +24,7 @@
 !/lib/helix/typescript/web-format.mjs
 !/scripts/helix.sh
 !/scripts/homebrew.sh
+!/scripts/links.sh
 !/scripts/shell.sh
+!/scripts/verify.sh
 !/scripts/vite-plus.sh

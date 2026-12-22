@@ -8,7 +8,7 @@ formatter = { command = "goimports", args = ["-srcdir", "%{buffer_name}"] }
 [language-server.ts-native]
 # The wrapper supplies inline diagnostics on Helix 25.07.
 command = "node"
-args = ["@HOME@/.local/share/helix/typescript/ts-lsp.mjs"]
+args = ["@HELPERS@/ts-lsp.mjs"]
 
 [language-server.ts-native.config.typescript.inlayHints]
 parameterNames.enabled = "literals"
@@ -23,13 +23,13 @@ args = ["--lsp"]
 name = "typescript"
 language-servers = ["ts-native", "oxlint", "tailwindcss-ls"]
 auto-format = true
-formatter = { command = "node", args = ["@HOME@/.local/share/helix/typescript/web-format.mjs", "%{buffer_name}"] }
+formatter = { command = "node", args = ["@HELPERS@/web-format.mjs", "%{buffer_name}"] }
 
 [language.debugger]
 name = "js-debug-dap"
 transport = "tcp"
 command = "node"
-args = ["@HOME@/.local/share/helix/typescript/js-dap.mjs"]
+args = ["@HELPERS@/js-dap.mjs"]
 port-arg = "{}"
 quirks = { absolute-paths = true }
 
@@ -43,13 +43,13 @@ args = { program = "{0}", type = "pwa-node", runtimeExecutable = "vpx", console 
 name = "tsx"
 language-servers = ["ts-native", "oxlint", "tailwindcss-ls"]
 auto-format = true
-formatter = { command = "node", args = ["@HOME@/.local/share/helix/typescript/web-format.mjs", "%{buffer_name}"] }
+formatter = { command = "node", args = ["@HELPERS@/web-format.mjs", "%{buffer_name}"] }
 
 [language.debugger]
 name = "js-debug-dap"
 transport = "tcp"
 command = "node"
-args = ["@HOME@/.local/share/helix/typescript/js-dap.mjs"]
+args = ["@HELPERS@/js-dap.mjs"]
 port-arg = "{}"
 quirks = { absolute-paths = true }
 
@@ -67,7 +67,7 @@ language-servers = ["ts-native", "tailwindcss-ls"]
 name = "js-debug-dap"
 transport = "tcp"
 command = "node"
-args = ["@HOME@/.local/share/helix/typescript/js-dap.mjs"]
+args = ["@HELPERS@/js-dap.mjs"]
 port-arg = "{}"
 quirks = { absolute-paths = true }
 
