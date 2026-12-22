@@ -1,0 +1,20 @@
+# Typography and Font rendering
+font-family = "JetBrains Mono"
+font-size = 14
+font-thicken = true
+
+# Window appearance and padding
+theme = "Ayu"
+window-colorspace = display-p3
+macos-titlebar-style = hidden
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+
+# Force window dimensions to snap to the character grid
+# window-step-resize = true
+
+# Mouse and interaction behavior
+mouse-hide-while-typing = true
+copy-on-select = true
+confirm-close-surface = false

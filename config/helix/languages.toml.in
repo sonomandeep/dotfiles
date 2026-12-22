@@ -1,0 +1,128 @@
+[[language]]
+name = "go"
+auto-format = true
+formatter = { command = "goimports", args = ["-srcdir", "%{buffer_name}"] }
+
+# TS/TSX use project formatting tools when declared. Oxfmt is the default.
+# js-debug 1.151.0 is bundled locally with a Helix 25.07 compatibility wrapper.
+[language-server.ts-native]
+# The wrapper supplies inline diagnostics on Helix 25.07.
+command = "node"
+args = ["@HOME@/.local/share/helix/typescript/ts-lsp.mjs"]
+
+[language-server.ts-native.config.typescript.inlayHints]
+parameterNames.enabled = "literals"
+variableTypes.enabled = true
+functionLikeReturnTypes.enabled = true
+
+[language-server.oxlint]
+command = "oxlint"
+args = ["--lsp"]
+
+[[language]]
+name = "typescript"
+language-servers = ["ts-native", "oxlint", "tailwindcss-ls"]
+auto-format = true
+formatter = { command = "node", args = ["@HOME@/.local/share/helix/typescript/web-format.mjs", "%{buffer_name}"] }
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "node"
+args = ["@HOME@/.local/share/helix/typescript/js-dap.mjs"]
+port-arg = "{}"
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "source"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "src/main.ts" }]
+args = { program = "{0}", type = "pwa-node", runtimeExecutable = "vpx", console = "internalConsole", skipFiles = ["<node_internals>/**"] }
+
+[[language]]
+name = "tsx"
+language-servers = ["ts-native", "oxlint", "tailwindcss-ls"]
+auto-format = true
+formatter = { command = "node", args = ["@HOME@/.local/share/helix/typescript/web-format.mjs", "%{buffer_name}"] }
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "node"
+args = ["@HOME@/.local/share/helix/typescript/js-dap.mjs"]
+port-arg = "{}"
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "source"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "src/main.tsx" }]
+args = { program = "{0}", type = "pwa-node", runtimeExecutable = "vpx", console = "internalConsole", skipFiles = ["<node_internals>/**"] }
+
+[[language]]
+name = "javascript"
+language-servers = ["ts-native", "tailwindcss-ls"]
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "node"
+args = ["@HOME@/.local/share/helix/typescript/js-dap.mjs"]
+port-arg = "{}"
+quirks = { absolute-paths = true }
+
+[[language.debugger.templates]]
+name = "source"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.js" }]
+args = { program = "{0}", type = "pwa-node", runtimeExecutable = "vpx", console = "internalConsole", skipFiles = ["<node_internals>/**"] }
+
+[[language]]
+name = "jsx"
+language-servers = ["ts-native", "tailwindcss-ls"]
+
+# Tailwind v4 projects often have a CSS entry point and no tailwind.config.js.
+[language-server.tailwindcss-ls]
+command = "tailwindcss-language-server"
+args = ["--stdio"]
+required-root-patterns = ["package.json", "pnpm-workspace.yaml", "tailwind.config.*"]
+config = { userLanguages = { astro = "html" } }
+
+# Astro needs the JS TypeScript SDK shipped with astro-ls.
+[language-server.astro-ls.config.typescript]
+tsdk = "typescript/lib"
+
+[[language]]
+name = "astro"
+roots = ["astro.config.mjs", "astro.config.ts", "package.json"]
+language-servers = ["astro-ls", "tailwindcss-ls"]
+
+[[language]]
+name = "html"
+language-servers = ["vscode-html-language-server", "tailwindcss-ls"]
+
+# The CSS server included with Tailwind recognizes @theme and @apply.
+[language-server.tailwind-css-diagnostics]
+command = "css-language-server"
+args = ["--stdio"]
+config = { css = { validate = true, lint = {} } }
+
+[[language]]
+name = "css"
+language-servers = [
+  { name = "vscode-css-language-server", except-features = ["diagnostics"] },
+  { name = "tailwind-css-diagnostics", only-features = ["diagnostics"] },
+  "tailwindcss-ls",
+]
+
+[[language]]
+name = "yaml"
+language-servers = ["yaml-language-server"]
+
+[language-server.tombi]
+command = "tombi"
+args = ["lsp", "--quiet"]
+
+[[language]]
+name = "toml"
+language-servers = ["tombi"]
